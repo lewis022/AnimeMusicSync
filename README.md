@@ -20,7 +20,9 @@ flowchart TD
 
 ## Install once
 
-Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.2.0.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
+Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.2.1.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
+
+Run launcher stages one at a time. The first online stage or `python3 run.py test` installs dependencies under `~/.anime-music-sync/`. A changed Python minor version or requirements file selects a new environment. If installation stops, wait for the process to exit and rerun the command. Leave lock and ready files intact. For interrupted playlist writes, check the saved state before retrying.
 
 ## Just ask
 
@@ -32,12 +34,12 @@ The agent manages dependencies, source research, batch catalog search and record
 
 [applemusic-mcp](https://github.com/epheterson/applemusic-mcp) (MIT, © 2024 Eric Pheterson) provides login. Complete sign-in in the browser if prompted. Safari permissions or Chrome and host approvals may be required. Never share tokens in chat. Keep ~/.anime-music-sync private. Use one account per OS profile and run one job at a time. Existing playlists are protected. Ambiguous writes stop for reconciliation.
 
-## Offline developer checks
+## Developer checks
 
 ```sh
 python3 run.py plan 'Save summer 2026 anime themes to Apple Music' --save
 python3 scripts/sync.py preview example.json
-python3 -m unittest discover -s scripts
+python3 run.py test
 ```
 
-Tests require requests from requirements.txt. See [verification and limits](TESTING.md) and [agent instructions](SKILL.md).
+Plan and preview run offline. The test command sets up dependencies on first use. See [verification and limits](TESTING.md) and [agent instructions](SKILL.md).

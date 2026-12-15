@@ -1,3 +1,9 @@
+# v0.2.1 verification · 2026-12-16
+
+On macOS with Python 3.14.7, a fresh isolated installation and repeat dependency checks succeeded. `python3 run.py test` passed 18 tests. Five installer tests use subprocesses with simulated package installation to check concurrent startup, termination, failed installation, invalid dependencies and marker recovery. The offline July 2026 plan selected Q3 without saving. Preview returned IDs 1 and 2 in order.
+
+Skill metadata validation passed. Windows and Linux, live login and playlist writes were not exercised in this release.
+
 # v0.2.0 verification · 2026-12-15
 
 - macOS, Python 3.14.7. Empty temporary home, launcher created a virtual environment and installed dependencies without prompts. The offline synthetic preview returned ordered IDs 1 and 2.

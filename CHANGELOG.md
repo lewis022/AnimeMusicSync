@@ -1,5 +1,9 @@
 # Changes
 
+## v0.2.1
+
+Serialize concurrent installs, verify imports and versions before marking an environment ready, recover after interrupted setup and run tests via `python3 run.py test`. Existing account data and playlists are unchanged.
+
 ## v0.2.0
 
 Agent-managed setup, browser login recovery, storefront detection, flexible seasons, annual requests, batch search and direct save intent. Existing v0.1 CLI retained.

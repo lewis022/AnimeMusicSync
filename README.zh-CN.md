@@ -9,7 +9,9 @@
 
 需要能执行本地命令和联网检索的 Agent、Python 3.10 以上（含 venv）。同步需要有效 Apple Music 订阅。
 
-[下载 ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.2.0.zip)，解压后将文件夹改名为 anime-music-sync，整个放进客户端的技能目录。Codex 可放在 ~/.agents/skills/ 下，确保文件路径为 ~/.agents/skills/anime-music-sync/SKILL.md，重新开一个会话。
+[下载 ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.2.1.zip)，解压后将文件夹改名为 anime-music-sync，整个放进客户端的技能目录。Codex 可放在 ~/.agents/skills/ 下，确保文件路径为 ~/.agents/skills/anime-music-sync/SKILL.md，重新开一个会话。
+
+请按顺序执行各阶段。首次联网操作或运行 `python3 run.py test` 时，启动器会在 `~/.anime-music-sync/` 下安装依赖。Python 次版本或依赖清单变化后会使用新环境。安装中断时，等进程退出后再运行原命令，保留锁文件和 ready 标记。歌单写入中断时先核对保存状态。
 
 ## 直接对 Agent 说
 
