@@ -30,7 +30,7 @@ def collect(year, s):
         page = d["pages"].get(key, 1)
         while page:
             q = (
-                '{Page(page:%d,perPage:50){pageInfo{hasNextPage} media(type:ANIME,countryOfOrigin:"JP",format_in:[TV,TV_SHORT,ONA],sort:ID,%s){id idMal title{native} format startDate{year month day} endDate{year month day} status siteUrl}}}'
+                '{Page(page:%d,perPage:50){pageInfo{hasNextPage} media(type:ANIME,countryOfOrigin:"JP",format_in:[TV,TV_SHORT,ONA],sort:ID,%s){id idMal season seasonYear episodes title{native} format startDate{year month day} endDate{year month day} status siteUrl}}}'
                 % (page, f)
             )
             record(f"{year}-{season} AniList {key}/{page} GET data via GraphQL")

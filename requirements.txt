@@ -1,2 +1,2 @@
 requests>=2.32,<3
-applemusic-mcp==0.23.0
+applemusic-mcp[browser]==0.23.0

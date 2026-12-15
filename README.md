@@ -11,60 +11,33 @@ flowchart TD
   A[AniList scope] --> B[MyAnimeList credits]
   B --> C[Agent checks official sources and Apple catalog]
   C --> D[Python sorts and deduplicates]
-  D --> E{User approves exact plan?}
+  D --> E{Explicit save request?}
   E -->|No| F[Preview only]
   E -->|Yes| G[Create in folder]
   G --> H[Verify membership and ordered IDs]
 ```
 
-## Install and try offline
 
-Use Python 3.10+ and Git. Clone into a new directory. For a skill-aware client, place the full checkout under its skills directory as **anime-music-sync** and reload the client. The CLI also works independently.
+## Install once
+
+Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.2.0.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
+
+## Just ask
+
+- “Save summer 2026 anime openings and endings to Apple Music.”
+- “Collect last year's anime themes and save to Apple Music.” Creates up to four playlists.
+- “Preview spring 2019. Do not save.”
+
+The agent manages dependencies, source research, batch catalog search and recording review. A direct save request authorizes new playlists in anime_song. It can create that folder. No second approval hash to copy. Collection alone never authorizes writing. The agent can handle other languages and normalize dates. This is an agent skill, not an unattended standalone chatbot.
+
+[applemusic-mcp](https://github.com/epheterson/applemusic-mcp) (MIT, © 2024 Eric Pheterson) provides login. Complete sign-in in the browser if prompted. Safari permissions or Chrome and host approvals may be required. Never share tokens in chat. Keep ~/.anime-music-sync private. Use one account per OS profile and run one job at a time. Existing playlists are protected. Ambiguous writes stop for reconciliation.
+
+## Offline developer checks
 
 ```sh
-git clone https://github.com/lewis022/AnimeMusicSync.git anime-music-sync
-cd anime-music-sync
+python3 run.py plan 'Save summer 2026 anime themes to Apple Music' --save
 python3 scripts/sync.py preview example.json
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest discover -s scripts -v
+python3 -m unittest discover -s scripts
 ```
 
-Four fictional credits become two IDs, 1 then 2. The opening precedes the ending, one recording repeats and one belongs to spring. No account required. The example blocks sync.
-
-## Review a season
-
-```sh
-python scripts/season.py 2025 1
-python scripts/themes.py data/2025-winter-scope.json
-cp example.json review.json
-```
-
-Use 1–4 for winter through fall. Clear the example themes first. Set year, season, region, folder and optional name. Follow [the review rules](SKILL.md). The two collectors checkpoint in data/. Reuse the same directory to resume or use a fresh one for new source data. Source gaps require review.
-
-## Connect your own account
-
-Use a valid Apple Music subscription. [applemusic-mcp](https://github.com/epheterson/applemusic-mcp) (MIT, © 2024 Eric Pheterson) supplies authentication as a dependency. Follow its [login guide](https://github.com/epheterson/applemusic-mcp/blob/main/docs/sign-in.md). On Mac sign into Apple Music in Safari first. Keep secrets local.
-
-```sh
-export APPLEMUSIC_LEVEL=api
-applemusic-mcp login
-applemusic-mcp status
-python scripts/sync.py search review.json --query "title artist"
-python scripts/sync.py preview review.json
-```
-
-For a reviewed new playlist only, change mode to **new**. Run the following check. It may propose creating a folder.
-
-```sh
-python scripts/sync.py check review.json
-```
-
-Only after explicit approval replace DIGEST with the returned hash.
-
-```sh
-python scripts/sync.py apply review.json --approved-sha256 DIGEST
-```
-
-The hash detects changes. Whoever controls the shell can issue approval. Use one account per OS profile and one run at a time. Keep ~/.anime-music-sync private and intact. On timeout run check and inspect the library before any further action. A pending record requires manual reconciliation. Never delete it to force a retry. No automatic repair, background scheduler or cover upload. Availability and login can change. See [tested limits](TESTING.md).
+Tests require requests from requirements.txt. See [verification and limits](TESTING.md) and [agent instructions](SKILL.md).

@@ -1,4 +1,12 @@
-# v0.1.0 verification · 2026-12-15
+# v0.2.0 verification · 2026-12-15
+
+- macOS, Python 3.14.7. Empty temporary home, launcher created a virtual environment and installed dependencies without prompts. The offline synthetic preview returned ordered IDs 1 and 2.
+- Codex CLI 0.177.4 app-server skills/list returned anime-music-sync enabled in an isolated profile. DeepSeek Harness 0.2.2-rc.5 headless profile loaded with filesystem skill components. DSH discovery and model-driven execution were not verified.
+- Existing session, read only. Detected CN, catalog search returned 12 candidates. One AniList series and three MAL credit entries were retrieved. Candidate count does not establish accuracy or coverage.
+- 13 tests cover months, relative years, annual and cross-year routing, two-cour ownership, save intent, login and expiry mocks, deduplication, rejection, interrupted writes and ordered recovery. Run python3 -m unittest discover -s scripts with dependencies installed.
+- No live account mutation. Interactive login from a clean account, end-to-end autonomous season runs, links on devices, non-CN accounts, Windows and Linux are unverified. Shell policies, missing Python, permissions, MFA, rate limits and source gaps can require intervention. The agent must perform the review. The launcher alone cannot infer a recording from credits.
+
+## v0.1.0 verification · 2026-12-15
 
 | Scenario | Observed |
 |---|---|
