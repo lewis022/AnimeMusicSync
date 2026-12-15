@@ -1,0 +1,77 @@
+{
+  "year": 2025,
+  "season": "winter",
+  "region": "cn",
+  "folder": "Anime",
+  "mode": "preview_only",
+  "themes": [
+    {
+      "anime_title_ja": "あ",
+      "role": "ED",
+      "sequence": 1,
+      "owner": "2025-winter",
+      "title": "Rain",
+      "artist": "Demo",
+      "sources": [
+        "https://example.org/credits"
+      ],
+      "candidate": {
+        "match_status": "A",
+        "song_id": "2",
+        "isrc": "XXDEM2500002",
+        "version": "studio"
+      }
+    },
+    {
+      "anime_title_ja": "あ",
+      "role": "OP",
+      "sequence": 1,
+      "owner": "2025-winter",
+      "title": "Blue",
+      "artist": "Demo",
+      "sources": [
+        "https://example.org/credits"
+      ],
+      "candidate": {
+        "match_status": "A",
+        "song_id": "1",
+        "isrc": "XXDEM2500001",
+        "version": "studio"
+      }
+    },
+    {
+      "anime_title_ja": "い",
+      "role": "ED",
+      "sequence": 1,
+      "owner": "2025-winter",
+      "title": "Blue",
+      "artist": "Demo",
+      "sources": [
+        "https://example.org/credits"
+      ],
+      "candidate": {
+        "match_status": "A",
+        "song_id": "1",
+        "isrc": "XXDEM2500001",
+        "version": "studio"
+      }
+    },
+    {
+      "anime_title_ja": "う",
+      "role": "OP",
+      "sequence": 1,
+      "owner": "2025-spring",
+      "title": "Later",
+      "artist": "Demo",
+      "sources": [
+        "https://example.org/credits"
+      ],
+      "candidate": {
+        "match_status": "A",
+        "song_id": "3",
+        "isrc": "XXDEM2500003",
+        "version": "studio"
+      }
+    }
+  ]
+}
