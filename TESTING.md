@@ -1,3 +1,7 @@
+# v0.3.0 verification · 2026-12-19
+
+macOS local run of the 23 offline tests passed. Live public chart parsing for winter 2024 returned 126 primary and 114 supplemental rows, 169 merged usages before alias review. These are parser checks, not coverage or accuracy measurements. Synthetic tests exercise frozen scoring, changed reviews, missing references and catalog conflicts. No private data is bundled. No live login, playlist mutation or Windows/Linux run in this release.
+
 # v0.2.1 verification · 2026-12-16
 
 On macOS with Python 3.14.7, a fresh isolated installation and repeat dependency checks succeeded. `python3 run.py test` passed 18 tests. Five installer tests use subprocesses with simulated package installation to check concurrent startup, termination, failed installation, invalid dependencies and marker recovery. The offline July 2026 plan selected Q3 without saving. Preview returned IDs 1 and 2 in order.

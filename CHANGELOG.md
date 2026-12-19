@@ -1,5 +1,10 @@
 # Changes
 
+## v0.3.0 · 2026-12-19
+
+- Add Oto Atlas and supplemental Anime Music Ranking credits.
+- Add regional catalog self-check, frozen comparisons and repeatable sampling. Rerun search for older reviews missing catalog fields before saving.
+
 ## v0.2.1
 
 Serialize concurrent installs, verify imports and versions before marking an environment ready, recover after interrupted setup and run tests via `python3 run.py test`. Existing account data and playlists are unchanged.
