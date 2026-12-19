@@ -98,3 +98,60 @@ class Workflow(unittest.TestCase):
         self.assertEqual(sync.call_count, 3)
         self.assertIsNone(sync.call_args_list[0].args[2])
         self.assertEqual(sync.call_args_list[1].args[1], sync.call_args_list[1].args[2])
+
+
+class ReviewGate(unittest.TestCase):
+    def test_consent_limits(self):
+        for prefix in ("If I save", "Can you save", "Test save", "假如保存", "先看再保存"):
+            self.assertFalse(agent.explicit(prefix + " winter 2024 to Apple Music"))
+
+    def test_plan_templates(self):
+        for q, season in enumerate(agent.SEASONS, 1):
+            t = agent.template(2024, q)
+            self.assertEqual(t["review"]["themes"][0]["owner"], "2024-" + season)
+            self.assertFalse(t["review"]["scope_verified"])
+            self.assertNotIn("mode", t["review"])
+            self.assertEqual(t["candidate"]["version"], "studio")
+
+    def test_preview_and_save(self):
+        import tempfile
+        import selfcheck
+        data = json.loads((Path(__file__).resolve().parents[1] / "example.json").read_text())
+        data.pop("mode")
+        for row in data["themes"]:
+            row["candidate"].update(name=row["title"], artistName="Demo", albumName="EP",
+                                    durationInMillis=220000, releaseDate="2025-01-02")
+        with tempfile.TemporaryDirectory() as d, patch("apple.sync") as write:
+            root = Path(d)
+            with self.assertRaisesRegex(ValueError, "entire batch"):
+                agent.verify_review(data, root, False)
+            data["reviewed"] = True
+            with self.assertRaisesRegex(ValueError, "selfcheck"):
+                agent.verify_review(data, root, False)
+            live = {r["candidate"]["song_id"]: {k: r["candidate"][k] for k in
+                    agent.CATALOG_FIELDS if k != "song_id"} for r in data["themes"]}
+            with patch("selfcheck.lookup", return_value=live):
+                selfcheck.run(data, root, {})
+                agent.verify_review(data, root, False)
+                self.assertEqual(agent.finish(data, False, root)["count"], 2)
+                with self.assertRaisesRegex(ValueError, "seasonal"):
+                    agent.verify_review(data, root, True)
+                data["scope_verified"] = True
+                with self.assertRaisesRegex(ValueError, "rerun"):
+                    agent.verify_review(data, root, True)
+                selfcheck.run(data, root, {})
+                agent.verify_review(data, root, True)
+                with self.assertRaises(ValueError):
+                    agent.verify_review(dict(data, mode="preview_only"), root, True)
+            write.assert_not_called()
+
+    def test_review_fields(self):
+        for row in ({"options": []}, {"candidate": {"match_status": "A"}}, {}):
+            with self.assertRaises(ValueError):
+                agent.verify_review(dict(reviewed=True, themes=[row]), Path("."), False)
+
+    def test_skill_budget(self):
+        skill = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf8")
+        self.assertLessEqual(len(skill), 2000)
+        for stage in ("plan", "account", "collect", "search", "selfcheck", "finish"):
+            self.assertIn(stage, skill)

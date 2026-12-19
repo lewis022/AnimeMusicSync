@@ -59,6 +59,8 @@ def periods(request, today=None):
 
 
 def explicit(text):
+    if re.search(r"\b(if|unless|suppose|would|could|can|should|demo|test|before|after|only|once|until|when)\b|假如|要是|是否|可否|举例|再决定|先看", text, re.I):
+        return False
     text = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text).lower())
     if re.search(
         r"不|别|暂缓|怎么|等我|先问|暂时|无需|请勿|不要|避免|取消|待确认|演示|测试|能不能|是否|怎样|禁止|取消|预览|仅收集|只收集|假设|例如|示例|如果|如何|能否|可以吗|[?？]|preview|don.t|not|never|without|example|howto|cancel|holdoff|before|onlycollect",
@@ -181,7 +183,7 @@ def finish(data, save, home):
     import apple
     from sync import prepare
 
-    data["mode"] = "new" if save else "preview_only"
+    data = dict(data, mode="new" if save else "preview_only")
     plan, key = prepare(data)
     report = dict(
         quarter=plan["quarter"],
@@ -212,6 +214,40 @@ def finish(data, save, home):
     )
 
 
+CATALOG_FIELDS = ("song_id", "isrc", "name", "artistName", "albumName",
+                  "durationInMillis", "releaseDate")
+
+
+def template(year, q):
+    season = SEASONS[q - 1]
+    base = f"{year}-{season}"
+    row = dict(anime_title_ja="", title="", artist="", role="OP", sequence=1,
+               owner=base, sources=[])
+    return dict(review=dict(year=year, season=season, issues=[], themes=[row],
+                            reviewed=False, scope_verified=False),
+                candidate=dict(match_status="A", version="studio",
+                               **dict.fromkeys(CATALOG_FIELDS)),
+                reference={base + "-REGION-reference.json":
+                           [dict.fromkeys(("song_id", "isrc", "durationInMillis"))]})
+
+
+def verify_review(data, root, save):
+    from selfcheck import require_checked
+    if data.get("reviewed") is not True:
+        raise ValueError("review the entire batch first")
+    if save and (data.get("scope_verified") is not True or "mode" in data):
+        raise ValueError("save needs a verified seasonal review without mode")
+    for row in data["themes"]:
+        if "options" in row:
+            raise ValueError("remove search options")
+        c = row.get("candidate")
+        if c and (c.get("match_status") != "A" or not all(k in c for k in CATALOG_FIELDS)):
+            raise ValueError("use the candidate template or omit uncertain selections")
+        if not c and not data.get("issues"):
+            raise ValueError("document missing selections in issues")
+    require_checked(data, root)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("stage", choices=["plan", "account", "collect", "search", "selfcheck", "finish"])
@@ -226,7 +262,7 @@ def main():
     if args.save and not save and args.stage == "finish":
         raise ValueError("save intent unclear; use preview")
     if args.stage == "plan":
-        print(json.dumps(dict(periods=jobs, save=save)))
+        print(json.dumps(dict(periods=jobs, save=save, templates=[template(*job) for job in jobs])))
         return
     if args.quarter:
         jobs = [j for j in jobs if j[1] == args.quarter]
@@ -274,8 +310,7 @@ def main():
             raise ValueError("preview fixture is protected")
         if save and data["region"] != account()[0]:
             raise ValueError("account changed")
-        if save:
-            selfcheck.require_checked(data, root)
+        verify_review(data, root, save)
         report = finish(data, save, home)
         apple.save(root / (base + "-report.json"), report)
         print(json.dumps(report, ensure_ascii=False))
