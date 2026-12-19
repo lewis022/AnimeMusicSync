@@ -104,6 +104,8 @@ def discover(year, q, base):
     import season, themes, apple
     from ownership import route
 
+    import charts
+    apple.save(Path("data") / (base + "-charts.json"), charts.collect(base))
     scope = season.collect(year, q)
     path = Path("data") / (base + "-scope.json")
     themes.run(path)
@@ -157,6 +159,7 @@ def search(data, h, checkpoint=None):
                             "artistName",
                             "albumName",
                             "durationInMillis",
+                            "releaseDate",
                             "isrc",
                             "url",
                         )
@@ -211,7 +214,7 @@ def finish(data, save, home):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["plan", "account", "collect", "search", "finish"])
+    p.add_argument("stage", choices=["plan", "account", "collect", "search", "selfcheck", "finish"])
     p.add_argument("request")
     p.add_argument("--save", action="store_true")
     p.add_argument("--quarter", type=int, choices=range(1, 5))
@@ -260,10 +263,19 @@ def main():
             checkpoint.unlink(missing_ok=True)
             print(out)
             continue
+        import selfcheck
+        if args.stage == "selfcheck":
+            region, headers = account()
+            if region != data["region"]:
+                raise ValueError("account changed")
+            print(json.dumps(selfcheck.run(data, root, headers)))
+            continue
         if save and data.get("mode") == "preview_only":
             raise ValueError("preview fixture is protected")
         if save and data["region"] != account()[0]:
             raise ValueError("account changed")
+        if save:
+            selfcheck.require_checked(data, root)
         report = finish(data, save, home)
         apple.save(root / (base + "-report.json"), report)
         print(json.dumps(report, ensure_ascii=False))
