@@ -1,3 +1,12 @@
+# v0.3.1 verification
+
+macOS, 28 offline tests passed. Skill metadata validated. SKILL.md dropped from 7,354 to 1,515 Unicode characters including whitespace. The test ceiling is 2,000. Language changes affect token counts.
+
+- Intent and dates: monthly and annual routing, conditional and negative requests, plan templates.
+- Collection: source priority, outage reporting and two-cour ownership. Official credits, aliases, source sufficiency and split seasons still need agent research.
+- Review: metadata, duplicate protection, frozen comparison, catalog conflicts, changed drafts, missing evidence and preview isolation. Scope is an agent attestation. Tests cannot prove real catalog completeness or correct artistic attribution.
+- Delivery: mocked login and writes, pending state, ordering and readback. No live account, playlist writes or Windows/Linux verification in this patch.
+
 # v0.3.0 verification · 2026-12-19
 
 macOS local run of the 23 offline tests passed. Live public chart parsing for winter 2024 returned 126 primary and 114 supplemental rows, 169 merged usages before alias review. These are parser checks, not coverage or accuracy measurements. Synthetic tests exercise frozen scoring, changed reviews, missing references and catalog conflicts. No private data is bundled. No live login, playlist mutation or Windows/Linux run in this release.

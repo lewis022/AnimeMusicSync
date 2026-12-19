@@ -18,11 +18,11 @@ flowchart TD
 ```
 
 
-Oto Atlas is the primary chart. Anime Music Ranking adds missing credits. The agent verifies work and role against official sources, checks catalog editions and reports first and corrected sample scores separately. No reference means no match percentage. See [self-check](SKILL.md#4-self-check-every-matched-preview-and-save).
+Oto Atlas is the primary chart. Anime Music Ranking adds missing credits. The agent verifies work and role against official sources, checks catalog editions and reports first and corrected sample scores separately. No reference means no match percentage. See [self-check](SKILL.md#self-check).
 
 ## Install once
 
-Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.3.0.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
+Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.3.1.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
 
 Run launcher stages one at a time. The first online stage or `python3 run.py test` installs dependencies under `~/.anime-music-sync/`. A changed Python minor version or requirements file selects a new environment. If installation stops, wait for the process to exit and rerun the command. Leave lock and ready files intact. For interrupted playlist writes, check the saved state before retrying.
 

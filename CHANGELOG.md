@@ -1,5 +1,10 @@
 # Changes
 
+## v0.3.1
+
+- Shorten Skill instructions and generate quarterly review templates with plan.
+- Matched finish requires a reviewed, self-checked draft. For saves set scope_verified=true only after checking full seasonal scope, remove mode and rerun selfcheck. Source-only collection and offline example preview remain available.
+
 ## v0.3.0 · 2026-12-19
 
 - Add Oto Atlas and supplemental Anime Music Ranking credits.
