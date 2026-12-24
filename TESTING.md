@@ -1,3 +1,7 @@
+# v0.4.0 verification
+
+macOS · 31 offline tests passed. Three new tests cover source labels, role ordering, duplicate recordings, usage evidence and rejection of unsupported roles. Fixtures verify the rules only. No live Apple Music login, playlist writes, Windows or Linux tests.
+
 # v0.3.1 verification
 
 macOS, 28 offline tests passed. Skill metadata validated. SKILL.md dropped from 7,354 to 1,515 Unicode characters including whitespace. The test ceiling is 2,000. Language changes affect token counts.

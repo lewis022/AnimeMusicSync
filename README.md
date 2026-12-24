@@ -1,4 +1,4 @@
-# AnimeMusicSync
+# AnimeMusicSync v0.4.0
 
 Include in-show vocal inserts, character songs and B-sides by default. Episode credits, documented use or direct viewer recognition qualify. Album membership alone is insufficient. Exclude unrelated tracks and instrumental scores. Existing playlist names stay unchanged.
 
@@ -6,11 +6,11 @@ Include in-show vocal inserts, character songs and B-sides by default. Episode c
 
 Turn a season of Japanese anime credits into a reviewed Apple Music playlist. The agent checks sources and recording versions. Python controls selection, ordering, approval and readback.
 
-> Try asking “Collect spring 2025 OP and ED songs for my JP account. Show missing recordings and stop at preview.”
+> Try asking “Collect spring 2025 anime songs including in-show vocals for my JP account. Show missing recordings and stop at preview.”
 
 ```mermaid
 flowchart TD
-  A[AniList scope] --> B[MyAnimeList credits]
+  A[Oto Atlas + Anime Music Ranking] --> B[Episode credits and in-show vocals]
   B --> C[Agent checks official sources and Apple catalog]
   C --> D[Python sorts and deduplicates]
   D --> E{Explicit save request?}
@@ -24,7 +24,7 @@ Oto Atlas is the primary chart. Anime Music Ranking adds missing credits. The ag
 
 ## Install once
 
-Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/heads/main.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
+Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.4.0.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
 
 Run launcher stages one at a time. The first online stage or `python3 run.py test` installs dependencies under `~/.anime-music-sync/`. A changed Python minor version or requirements file selects a new environment. If installation stops, wait for the process to exit and rerun the command. Leave lock and ready files intact. For interrupted playlist writes, check the saved state before retrying.
 

@@ -1,5 +1,12 @@
 # Changes
 
+## v0.4.0 · 2026-12-24
+
+- 默认收录 OP、ED 和正片使用的插曲（IN）、角色歌（CHAR）、单曲附属曲（CW / B 面曲）。同一录音只收一次。
+- 新增三类需有片尾署名、分集核实、官方使用说明或观众本人确认。仅同专辑先待核。排除纯配乐、无关歌曲，不整张导入 OST，符合条件的演唱曲可单独收录。
+- Collect in-show inserts, character songs and B-sides alongside openings and endings. Order by OP, ED, IN, CHAR and CW within each title and deduplicate recordings.
+- For the three new roles, record usage evidence from credits, an episode, official confirmation or viewer recognition. Album membership alone is insufficient. Exclude instrumental scores and unrelated tracks. Assess soundtrack vocals individually.
+
 ## v0.3.1
 
 - Shorten Skill instructions and generate quarterly review templates with plan.
