@@ -6,6 +6,19 @@ import requests
 
 from core import norm
 
+LABELS = {"挿入歌": "IN", "INS": "IN", "Insert Song": "IN",
+          "キャラクターソング": "CHAR", "キャラソン": "CHAR", "Character Song": "CHAR",
+          "C/W": "CW", "カップリング曲": "CW"}
+
+
+def credit(label):
+    match = re.fullmatch(r"(.+?)\s*(\d*)", label.strip())
+    if match:
+        role = LABELS.get(match[1], match[1])
+        if role in ("OP", "ED", "IN", "CHAR", "CW"):
+            return role, int(match[2] or 1)
+
+
 def parse(body, url):
     def clean(s):
         return ' '.join(html.unescape(re.sub('<[^>]*>', '', s)).split())
@@ -17,9 +30,9 @@ def parse(body, url):
         fields = {k:clean(v) for k,v in re.findall(r'<td [^>]*class="season-(role|song|artist)"[^>]*>(.*?)</td>',tr,re.S)}
         tag = re.search(r'<span class="theme-tag [^>]*>([^<]+)</span>',tr)
         if tag:fields['role']=tag[1]
-        role = re.match(r'^(OP|ED)\s*(\d*)$',fields.get('role',''))
+        role = credit(fields.get('role',''))
         if work and role and fields.get('song') and fields.get('artist'):
-            yield dict(usage_notes=[clean(x) for x in re.findall(r'<small[^>]*>(.*?)</small>',tr,re.S)],anime_title_ja=work,role=role[1],sequence=int(role[2] or 1),
+            yield dict(usage_notes=[clean(x) for x in re.findall(r'<small[^>]*>(.*?)</small>',tr,re.S)],anime_title_ja=work,role=role[0],sequence=role[1],
                        title=fields['song'],artist=fields['artist'],sources=[url],candidate=None)
 
 def chart(body):
@@ -30,9 +43,9 @@ def chart(body):
             fields=re.findall(r'^(.*?)</p>(?:</div>)?\s*<p[^>]*>(.*?)</p>(?:</div>)?\s*<p[^>]*>(.*?)</p>',card,re.S)
             if not fields:continue
             label,title,artist=[' '.join(html.unescape(re.sub('<[^>]+>','',v)).split()) for v in fields[0]]
-            m=re.fullmatch(r'(OP|ED)\s*(\d*)',label)
+            m=credit(label)
             if m and title and artist:
-                yield dict(anime_title_ja=html.unescape(name),role=m[1],sequence=int(m[2] or 1),title=title.strip('「」'),artist=artist,sources=['https://animemusicranking.com/ja/anime/'+aid+'/'],candidate=None)
+                yield dict(anime_title_ja=html.unescape(name),role=m[0],sequence=m[1],title=title.strip('「」'),artist=artist,sources=['https://animemusicranking.com/ja/anime/'+aid+'/'],candidate=None)
 
 def merge_sources(primary, supplement):
     if not primary:

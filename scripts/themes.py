@@ -9,7 +9,9 @@ def parse(body):
     for typ, section in re.findall(
         r'js-theme-songs (\w+)">(.*?)(?=js-theme-songs |\Z)', body, re.S
     ):
-        if typ not in ("opnening", "opening", "ending"):
+        role = {"opnening": "OP", "opening": "OP", "ending": "ED",
+                "insert": "IN", "character": "CHAR", "coupling": "CW"}.get(typ)
+        if not role:
             continue
         for cell in re.findall(
             r"<td[^>]*>((?:(?!</td>).)*?theme-song-artist.*?)</td>", section, re.S
@@ -18,7 +20,7 @@ def parse(body):
             label = html.unescape(re.sub("<[^>]*>", "", raw))
             items.append(
                 dict(
-                    role="ED" if typ == "ending" else "OP",
+                    role=role,
                     credit=" ".join(label.split())[:350],
                 )
             )

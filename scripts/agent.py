@@ -222,7 +222,7 @@ def template(year, q):
     season = SEASONS[q - 1]
     base = f"{year}-{season}"
     row = dict(anime_title_ja="", title="", artist="", role="OP", sequence=1,
-               owner=base, sources=[])
+               owner=base, sources=[], usage_evidence=None)
     return dict(review=dict(year=year, season=season, issues=[], themes=[row],
                             reviewed=False, scope_verified=False),
                 candidate=dict(match_status="A", version="studio",

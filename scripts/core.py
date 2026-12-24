@@ -7,6 +7,10 @@ def norm(t):
     )
 
 
+ROLE_ORDER = {role: i for i, role in enumerate(("OP", "ED", "IN", "CHAR", "CW"))}
+USAGE_EVIDENCE = ("credits", "episode", "official_usage", "user_recognition")
+
+
 def manifest(data, resolve):
     ids = []
     codes = {}
@@ -16,7 +20,7 @@ def manifest(data, resolve):
         data["themes"],
         key=lambda t: (
             norm(t["anime_title_ja"]),
-            t["role"] == "ED",
+            ROLE_ORDER.get(t["role"], 99),
             t.get("sequence", 1),
         ),
     ):
@@ -37,7 +41,9 @@ def manifest(data, resolve):
         if (
             not i.isdecimal()
             or not code
-            or t["role"] not in ("OP", "ED")
+            or t["role"] not in ROLE_ORDER
+            or (t["role"] in ("IN", "CHAR", "CW")
+                and t.get("usage_evidence") not in USAGE_EVIDENCE)
             or not t["sources"]
         ):
             raise ValueError("invalid A")
