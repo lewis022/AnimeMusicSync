@@ -2,9 +2,9 @@
 
 Include in-show vocal inserts, character songs and B-sides by default. Episode credits, documented use or direct viewer recognition qualify. Album membership alone is insufficient. Exclude unrelated tracks and instrumental scores. Existing playlist names stay unchanged.
 
-[中文说明](README.zh-CN.md) · [Skill](SKILL.md) · [Test report](TESTING.md) · [MIT](LICENSE)
+[中文说明](README.zh-CN.md) · [AI 与 Python 分工详解](WORKFLOW.zh-CN.md) · [Skill](SKILL.md) · [Test report](TESTING.md) · [MIT](LICENSE)
 
-Turn a season of Japanese anime credits into a reviewed Apple Music playlist. The agent checks sources and recording versions. Python controls selection, ordering, approval and readback.
+Turn a season of Japanese anime credits into a reviewed Apple Music playlist. The agent checks sources and selects recordings. Python searches the catalog, validates and orders the selections, then creates and verifies the playlist when requested.
 
 > Try asking “Collect spring 2025 anime songs including in-show vocals for my JP account. Show missing recordings and stop at preview.”
 

@@ -2,12 +2,12 @@
 
 默认收录 OP、ED 和正片用过的插曲、角色歌、单曲附属曲。看番时听到并识别的歌曲可由本人确认。仅同专辑先待核，排除无关歌曲和纯配乐。沿用原歌单名。
 
-[English](README.md) · [使用规则](SKILL.md) · [验收记录](TESTING.md)
+[English](README.md) · [AI 与 Python 分工详解](WORKFLOW.zh-CN.md) · [使用规则](SKILL.md) · [验收记录](TESTING.md)
 
 输入「收集 2025 年春季番歌曲，含插曲、角色歌和 B 面曲，使用国区，只预览」，让 AI 核对播出范围、官网署名和录音版本。Python 按作品日文名、用途（OP、ED、IN、CHAR、CW）和曲序排序，按 ISRC 合并同一录音。明确要求保存时自动新建歌单并回读，无需再次确认。
 
 
-以 Oto Atlas 为主表，Anime Music Ranking 补缺。AI 冻结首稿，抽查作品和用途，复核后发专辑、首发单曲及地区目录，修正后复测。分开报告首测与复测，无参考样本不报命中率。详见 [自验流程](SKILL.md#self-check)。
+以 Oto Atlas 为主表，Anime Music Ranking 补缺。Python 冻结首稿，AI 抽查作品和用途，复核后发专辑、首发单曲及地区目录，修正后复测。分开报告首测与复测，无参考样本不报命中率。详见 [自验流程](SKILL.md#self-check)。
 
 ## 安装一次
 
