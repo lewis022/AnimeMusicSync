@@ -1,6 +1,8 @@
 """Build a review universe, never infer theme usage from a series date."""
 
-import argparse, json, time
+import argparse, json
+from datetime import date
+from anilist_rate import gate, Limited, Paused
 import requests
 from pathlib import Path
 
@@ -8,13 +10,29 @@ root = Path.cwd()
 record = print
 
 
-def collect(year, s):
+def fetch(query):
+    r = requests.post("https://graphql.anilist.co", json={"query": query}, timeout=25)
+    if r.status_code == 429:
+        raise Limited(r.headers)
+    r.raise_for_status()
+    doc = r.json()
+    if doc.get("errors"):
+        raise ValueError("AniList 返回错误，未保存本页")
+    return doc["data"]["Page"], r.headers
+
+
+def collect(year, s, other=None):
     (root / "data").mkdir(exist_ok=True)
     season = ["winter", "spring", "summer", "fall"][s - 1]
     lo = year * 10000 + (s * 3 - 2) * 100 + 1
     path = root / f"data/{year}-{season}-scope.json"
+    today = date.today()
+    current = year == today.year and s == (today.month - 1) // 3 + 1
+    final = path
+    if current and path.exists() and date.fromtimestamp(path.stat().st_mtime) < today:
+        path = path.with_suffix(".pending")
     d = (
-        json.loads(path.read_text())
+        json.loads(path.read_text(encoding="utf8"))
         if path.exists()
         else dict(
             year=year, season=season, coverage_status="partial", shows={}, pages={}
@@ -34,14 +52,10 @@ def collect(year, s):
                 % (page, f)
             )
             record(f"{year}-{season} AniList {key}/{page} GET data via GraphQL")
-            r = requests.post(
-                "https://graphql.anilist.co", json={"query": q}, timeout=25
-            )
-            if r.status_code == 429:
-                record("rate limited, resume saved page")
-                raise SystemExit("Resume later")
-            r.raise_for_status()
-            p = r.json()["data"]["Page"]
+            try:
+                p = gate.read(path.parent, lambda: fetch(q), record, other)
+            except Paused as exc:
+                raise SystemExit(str(exc)) from None
             for m in p["media"]:
                 row = d["shows"].setdefault(str(m["id"]), dict(m, via=[]))
                 row["via"].append(key)
@@ -51,7 +65,8 @@ def collect(year, s):
             tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2))
             tmp.replace(path)
             record(f"{path.name} total={len(d['shows'])} next={page}")
-            time.sleep(1)
+    if path != final:
+        path.replace(final)
     return d
 
 

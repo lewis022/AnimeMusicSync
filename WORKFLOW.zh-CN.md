@@ -2,7 +2,7 @@
 
 [中文首页](README.zh-CN.md) · [English README](README.md) · [Agent 操作说明](SKILL.md) · [测试范围](TESTING.md)
 
-适用于 AnimeMusicSync v0.4.0 的 Agent Skill。
+适用于 AnimeMusicSync v0.4.1 的 Agent Skill。
 
 **Python 搜索 Apple Music，AI 从候选中选出正确录音。** AI 还会查动画官网、补漏歌、判断歌曲用途。审核和自检完成后，用户已明确要求保存的歌单由 Python 创建并回读，导入时无需逐首调用大模型。
 

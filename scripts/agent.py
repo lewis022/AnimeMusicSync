@@ -107,8 +107,16 @@ def discover(year, q, base):
     from ownership import route
 
     import charts
-    apple.save(Path("data") / (base + "-charts.json"), charts.collect(base))
-    scope = season.collect(year, q)
+    pending = True
+
+    def collect_charts():
+        nonlocal pending
+        if pending:
+            apple.save(Path("data") / (base + "-charts.json"), charts.collect(base))
+            pending = False
+
+    scope = season.collect(year, q, collect_charts)
+    collect_charts()
     path = Path("data") / (base + "-scope.json")
     themes.run(path)
     out = path.with_name(base + "-scope-themes.json")

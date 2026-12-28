@@ -1,4 +1,4 @@
-# AnimeMusicSync v0.4.0
+# AnimeMusicSync v0.4.1
 
 Include in-show vocal inserts, character songs and B-sides by default. Episode credits, documented use or direct viewer recognition qualify. Album membership alone is insufficient. Exclude unrelated tracks and instrumental scores. Existing playlist names stay unchanged.
 
@@ -24,7 +24,7 @@ Oto Atlas is the primary chart. Anime Music Ranking adds missing credits. The ag
 
 ## Install once
 
-Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.4.0.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
+Use a shell-enabled agent with web access, Python 3.10+ including venv and an Apple Music subscription for sync. Download the [ZIP](https://github.com/lewis022/AnimeMusicSync/archive/refs/tags/v0.4.1.zip), extract it and rename the folder to **anime-music-sync**. Install the entire folder in your client's skills directory. For Codex use ~/.agents/skills/anime-music-sync/SKILL.md. Start a fresh session.
 
 Run launcher stages one at a time. The first online stage or `python3 run.py test` installs dependencies under `~/.anime-music-sync/`. A changed Python minor version or requirements file selects a new environment. If installation stops, wait for the process to exit and rerun the command. Leave lock and ready files intact. For interrupted playlist writes, check the saved state before retrying.
 
@@ -47,3 +47,7 @@ python3 run.py test
 ```
 
 Plan and preview run offline. The test command sets up dependencies on first use. See [verification and limits](TESTING.md) and [agent instructions](SKILL.md).
+
+## AniList rate limits
+
+Queries share a three-second minimum interval per process and slow down as quota runs low. During HTTP 429 cooldowns the collector can fetch independent charts. It follows server deadlines or waits 65, 130 and 260 seconds. After three retries, rerun the same quarter to resume. Historical pages are cached. Current-season scope refreshes daily and replaces the previous snapshot only on completion. Apple Music writes are excluded.

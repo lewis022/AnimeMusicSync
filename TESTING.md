@@ -1,3 +1,7 @@
+# v0.4.1 verification
+
+35 offline tests passed on macOS with Python 3.12. Simulated AniList responses cover pacing, quota, cooldown persistence, retry limits and page recovery. No live rate limit or Apple Music write was triggered. Windows remains unverified.
+
 # v0.4.0 verification
 
 macOS · 31 offline tests passed. Three new tests cover source labels, role ordering, duplicate recordings, usage evidence and rejection of unsupported roles. Fixtures verify the rules only. No live Apple Music login, playlist writes, Windows or Linux tests.
